@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 DATA MASTER | Dashboard Integrale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff1801;
+            --red-glow: rgba(255, 24, 1, 0.4);
+            --cyan: #00f2ff;
+            --cyan-glow: rgba(0, 242, 255, 0.3);
+            --bg: #030305;
+            --panel: #0a0b10;
+            --border: #1a1d26;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: #d1d1d1; 
+            font-family: 'Roboto Mono', monospace; 
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #11141d 0%, #030305 100%);
+        }
+
+        /* Effetto Scanline */
+        body::before {
+            content: " ";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 255, 0.03));
+            background-size: 100% 4px, 4px 100%;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; color: #fff; }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px solid var(--red);
+            padding: 40px;
+            position: relative;
+        }
+
+        header h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1; margin-bottom: 25px; filter: drop-shadow(0 0 10px var(--red)); }
+        header p { max-width: 900px; font-size: 1.1rem; color: #8a8d9b; line-height: 1.8; border: 1px solid var(--border); padding: 20px; background: rgba(0,0,0,0.4); }
+
+        section { padding: 80px 10%; position: relative; }
+        .section-tag { color: var(--red); font-weight: 900; font-size: 0.8rem; letter-spacing: 5px; margin-bottom: 10px; display: block; }
+        h2 { font-size: 2.2rem; margin-bottom: 40px; text-shadow: 0 0 10px var(--cyan-glow); }
+
+        /* Dashboard Panels */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+        }
+        .panel:hover { border-color: var(--cyan); box-shadow: 0 0 20px var(--cyan-glow); }
+        .panel::after { content: ""; position: absolute; top: -1px; right: 20px; width: 40px; height: 3px; background: var(--red); }
+
+        .sensor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px; }
+        .sensor-card { background: rgba(255,255,255,0.03); padding: 20px; border: 1px solid var(--border); border-left: 4px solid var(--red); }
+        .sensor-card h3 { font-size: 0.9rem; color: var(--cyan); margin-bottom: 15px; }
+
+        /* Telemetria Interactive */
+        .telemetry-display { background: #000; padding: 30px; border-radius: 8px; border: 1px solid #222; margin-top: 30px; }
+        .graph-wrapper { height: 200px; position: relative; border-bottom: 1px solid #333; margin: 20px 0; }
+        .tele-btn {
+            background: transparent;
+            border: 1px solid var(--red);
+            color: #fff;
+            padding: 10px 25px;
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tele-btn:hover { background: var(--red); box-shadow: 0 0 15px var(--red-glow); }
+
+        /* IA Box */
+        .monte-carlo-terminal {
+            background: #000;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        footer { text-align: center; padding: 50px; background: #05060a; border-top: 1px solid #111; font-size: 0.7rem; color: #444; }
+        
+        b { color: #fff; border-bottom: 1px solid var(--red); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="section-tag">ENGINEERING GATEWAY V4.0</span>
+        <h1>FORMULA 1: VELOCITY DATA LAB</h1>
+        <p>
+            La Formula 1 moderna non è solo una sfida tra piloti, ma una battaglia tra ingegneri informatici e fisici. 
+            Una monoposto è un laboratorio viaggiante che genera gigabyte di dati ogni weekend, 
+            dove la differenza tra vittoria e sconfitta si misura in <b>millisecondi e bit</b>.
+        </p>
+    </header>
+
+    <section>
+        <span class="section-tag">01 // IL SISTEMA NERVOSO</span>
+        <h2>Il Sistema Nervoso: I Sensori</h2>
+        <div class="panel">
+            <p style="margin-bottom: 25px;">
+                Se il motore è il cuore e il pilota il cervello, i sensori sono il sistema nervoso della vettura. 
+                Una moderna auto di F1 ospita tra i <b>200 e i 300 sensori</b>. Non servono solo a monitorare 
+                la salute dell'auto, ma a capire l'invisibile.
+            </p>
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <h3>CONTROLLO (Driver Inputs)</h3>
+                    <p>Misurano ciò che fa il pilota:</p>
+                    <ul style="list-style: none; margin-top: 10px; font-size: 0.85rem;">
+                        <li>> <b>Potenziometri sui pedali:</b> Pressione acceleratore e freno.</li>
+                        <li>> <b>Angolo di sterzo:</b> Rotazione precisa del volante.</li>
+                    </ul>
+                </div>
+                <div class="sensor-card">
+                    <h3>MONITORAGGIO (Health & Safety)</h3>
+                    <ul style="list-style: none; font-size: 0.85rem;">
+                        <li>> <b>Termocoppie:</b> Temperature critiche (freni in carbonio a <b>1000°C</b>, scarico, pneumatici).</li>
+                        <li>> <b>Sensori pressione:</b> Olio, idraulica, benzina.</li>
+                    </ul>
+                </div>
+                <div class="sensor-card">
+                    <h3>DINAMICA (Physics)</h3>
+                    <ul style="list-style: none; font-size: 0.85rem;">
+                        <li>> <b>IMU (Inertial Measurement Unit):</b> Forze G e movimenti rotatori (beccheggio, rollio, imbardata).</li>
+                        <li>> <b>Tubi di Pitot:</b> Misurano la velocità dell'aria.</li>
+                        <li>> <b>Laser/Ottici:</b> Altezza da terra (Ride Height) millimetrica.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: rgba(0,0,0,0.2);">
+        <span class="section-tag">02 // DATA STREAMING</span>
+        <h2>La Telemetria: Flusso Costante</h2>
+        <div class="panel">
+            <p>
+                Tutti questi dati passano dalla centralina unica, la <b>ECU (Electronic Control Unit)</b>, fornita da McLaren Applied Technologies. 
+                I dati vengono criptati e trasmessi via microonde alle antenne lungo il circuito centinaia di volte al secondo.
+            </p>
+            <div class="telemetry-display">
+                <span style="font-size: 0.7rem; color: var(--cyan);">LIVE ANALIZER: SOFTWARE ATLAS V.12</span>
+                <div class="graph-wrapper">
+                    <svg viewBox="0 0 500 100" style="width: 100%; height: 100%;">
+                        <path d="M0,80 Q100,20 200,80 T500,80" fill="none" stroke="var(--cyan)" stroke-width="2" />
+                        <path id="ghost-lap" d="M0,80 Q100,5 200,80 T500,80" fill="none" stroke="var(--red)" stroke-width="2" style="display: none; opacity: 0.6;" />
+                    </svg>
+                </div>
+                <button class="tele-btn" onclick="toggleGhost()">SOVRAPPONI TRACCIA COMPAGNO (ROSSA)</button>
+                <p style="font-size: 0.8rem; margin-top: 15px; color: #888;">
+                    <i>"Se la linea rossa è più alta in curva, significa che il compagno sta portando più velocità: l'ingegnere lo comunica subito al pilota."</i>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="section-tag">03 // ARTIFICIAL INTELLIGENCE</span>
+        <h2>Strategia e Manutenzione Predittiva</h2>
+        <div class="panel">
+            <p>
+                L'Intelligenza Artificiale e il Machine Learning (ML) hanno rivoluzionato il modo di prendere decisioni.
+            </p>
+            <div style="margin-top: 20px;">
+                <p><b>Simulazioni Monte Carlo:</b> +300.000 scenari al minuto (Safety Car, meteo, traffico).</p>
+                <div class="monte-carlo-terminal" id="terminal">
+                    > IN ATTESA DI INPUT...
+                </div>
+                <button class="tele-btn" style="margin-top: 10px; width: 100%;" onclick="runSim()">AVVIA SIMULAZIONE STRATEGICA</button>
+            </div>
+            <p style="margin-top: 30px;">
+                <b>Manutenzione Predittiva:</b> Analisi vibrazioni per prevedere guasti. Se un sensore rileva un'anomalia statistica nel motore, il team ordina il cambio mappatura per salvare la <b>Power Unit</b>.
+            </p>
+        </div>
+    </section>
+
+    <section style="background: rgba(0,0,0,0.2);">
+        <span class="section-tag">04 // SIMULATION & TWINNING</span>
+        <h2>Il Mondo Virtuale</h2>
+        <div class="sensor-grid">
+            <div class="panel">
+                <h3>Driver-in-the-Loop (DiL)</h3>
+                <p style="font-size: 0.9rem;">
+                    Piattaforme idrauliche esagonali che replicano le forze fisiche. Circuiti scansionati al laser (<b>LiDAR</b>) per riprodurre ogni singola sconnessione dell'asfalto.
+                </p>
+            </div>
+            <div class="panel">
+                <h3>Digital Twin & CFD</h3>
+                <p style="font-size: 0.9rem;">
+                    Un "gemello digitale" dell'auto. Test aerodinamici tramite <b>CFD</b> (fluidodinamica computazionale) prima di produrre componenti reali.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>REPORT TECNICO - EDUCAZIONE FISICA // ANALISI DATI F1 // 2024</p>
+    </footer>
+
+    <script>
+        function toggleGhost() {
+            const lap = document.getElementById('ghost-lap');
+            lap.style.display = lap.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function runSim() {
+            const term = document.getElementById('terminal');
+            term.innerHTML = "> CALCOLO IN CORSO...<br>> ANALISI DEGRADO GOMME...<br>> RISULTATO: 'Se ti fermi ora, hai il 45% di probabilità di uscire 5°, se aspetti 2 giri la probabilità sale al 60%'";
+            term.style.color = "var(--red)";
+        }
+    </script>
+</body>
+</html>
